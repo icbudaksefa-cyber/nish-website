@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NISH — Kahveden Fazlası | Çağdaş Kahve Evi &amp; Gastronomi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nish: {
+              black: '#0B0A09',
+              charcoal: '#171412',
+              burgundy: '#38251F',
+              cream: '#E8D9C5',
+              gold: '#B69A68',
+              crimson: '#D73522',
+              ivory: '#F5EFE6',
+              muted: '#A89F94',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#0B0A09] text-[#F5EFE6] antialiased">
+
+  <!-- 1. INTRO / PRELOADER -->
+  <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0A09]">
+    <div class="text-center px-6">
+      <div id="preloader-logo" class="font-serif text-4xl sm:text-6xl font-normal text-[#F5EFE6] uppercase select-none">
+        NISH
+      </div>
+      <div id="preloader-line" class="h-[1px] bg-[#B69A68] mx-auto my-5"></div>
+      <p id="preloader-sub" class="text-[11px] uppercase tracking-[0.35em] text-[#A89F94]">
+        Kavurma Sanatı &amp; Çağdaş Gastronomi
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="font-serif text-2xl sm:text-3xl tracking-[0.28em] text-[#F5EFE6] hover:text-[#B69A68] transition-colors">
+        NISH
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center space-x-9 text-xs uppercase tracking-[0.2em] text-[#E8D9C5]/85">
+        <a href="#home" class="nav-link active hover:text-[#F5EFE6] transition-colors">Ana Sayfa</a>
+        <a href="#menu" class="nav-link hover:text-[#F5EFE6] transition-colors">Menü</a>
+        <a href="#story" class="nav-link hover:text-[#F5EFE6] transition-colors">Hikayemiz</a>
+        <a href="#moments" class="nav-link hover:text-[#F5EFE6] transition-colors">Anlar</a>
+        <a href="#community" class="nav-link hover:text-[#F5EFE6] transition-colors">Topluluk</a>
+        <a href="#contact" class="nav-link hover:text-[#F5EFE6] transition-colors">İletişim</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Toggle -->
+      <div class="flex items-center space-x-4">
+        <a href="#reservation" class="hidden sm:inline-block bg-[#D73522] hover:bg-[#b82817] text-[#F5EFE6] text-xs uppercase tracking-[0.2em] font-medium px-6 py-3 transition-all duration-300 border border-[#D73522]">
+          Masa Ayırt
+        </a>
+        <button id="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" class="lg:hidden text-[#F5EFE6] p-2 focus:outline-none">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M6 6l12 12M6 18L18 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden max-h-0 overflow-hidden transition-all duration-500 bg-[#0B0A09]/98 border-b border-[#B69A68]/20">
+      <div class="px-6 py-8 flex flex-col space-y-5 text-sm uppercase tracking-[0.22em] text-[#E8D9C5]">
+        <a href="#home" class="mobile-nav-link hover:text-[#B69A68] py-1">Ana Sayfa</a>
+        <a href="#menu" class="mobile-nav-link hover:text-[#B69A68] py-1">Menü</a>
+        <a href="#story" class="mobile-nav-link hover:text-[#B69A68] py-1">Hikayemiz</a>
+        <a href="#moments" class="mobile-nav-link hover:text-[#B69A68] py-1">Anlar</a>
+        <a href="#community" class="mobile-nav-link hover:text-[#B69A68] py-1">Topluluk</a>
+        <a href="#contact" class="mobile-nav-link hover:text-[#B69A68] py-1">İletişim</a>
+        <div class="pt-3 border-t border-[#B69A68]/15">
+          <a href="#reservation" class="mobile-nav-link block text-center bg-[#D73522] text-[#F5EFE6] py-3.5 text-xs uppercase tracking-[0.22em] font-medium">
+            Masa Ayırt
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION — KAHVEDEN FAZLASI -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Parallax Background Image -->
+    <div id="hero-bg" class="absolute inset-0 scale-105 will-change-transform">
+      <img
+        src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=2000&q=85"
+        alt="NISH Lüks Kahve Evi Atmosferi"
+        class="w-full h-full object-cover object-center brightness-[0.48]"
+      />
+      <!-- Atmospheric Dark Vignette Overlays -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0B0A09]/80 via-[#0B0A09]/45 to-[#0B0A09]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0B0A09]/75 via-transparent to-[#0B0A09]/75"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
+      <div class="hero-reveal delay-1 inline-flex items-center space-x-3 mb-6">
+        <span class="w-8 h-[1px] bg-[#B69A68]"></span>
+        <span class="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-[#B69A68]">
+          İstanbul &bull; Özel Kavrum &amp; Akşam Sofrası
+        </span>
+        <span class="w-8 h-[1px] bg-[#B69A68]"></span>
+      </div>
+
+      <h1 class="hero-reveal delay-2 font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] font-normal leading-[1.03] tracking-tight text-[#F5EFE6] mb-7">
+        Kahveden <span class="italic text-[#D73522] font-normal">Fazlası</span>
+      </h1>
+
+      <p class="hero-reveal delay-3 max-w-2xl mx-auto text-base sm:text-lg text-[#E8D9C5]/85 font-light leading-relaxed mb-11">
+        Tek kökenli nadir çekirdeklerin ağır ateşte kavruluşundan, geceye uzanan çağdaş mutfak dokunuşlarına; zamanın yavaşladığı mimari bir buluşma noktası.
+      </p>
+
+      <div class="hero-reveal delay-4 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <a href="#reservation" class="w-full sm:w-auto bg-[#D73522] hover:bg-[#b82817] text-[#F5EFE6] text-xs uppercase tracking-[0.22em] font-medium px-9 py-4 transition-all duration-300 border border-[#D73522]">
+          Masanızı Ayırtın
+        </a>
+        <a href="#menu" class="w-full sm:w-auto bg-[#0B0A09]/50 hover:bg-[#E8D9C5] text-[#F5EFE6] hover:text-[#0B0A09] text-xs uppercase tracking-[0.22em] font-medium px-9 py-4 transition-all duration-300 border border-[#E8D9C5]/40">
+          Menüyü Keşfet
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 opacity-70">
+      <span class="text-[10px] uppercase tracking-[0.3em] text-[#B69A68]">Keşfet</span>
+      <div class="w-[1px] h-8 bg-gradient-to-b from-[#B69A68] to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- 4. OUR STORY / HİKAYEMİZ -->
+  <section id="story" class="py-28 lg:py-36 bg-[#0B0A09] border-t border-[#B69A68]/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+        <!-- Asymmetric Visual Stack -->
+        <div class="lg:col-span-6 reveal-on-scroll">
+          <div class="relative">
+            <div class="overflow-hidden border border-[#B69A68]/20">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85"
+                alt="NISH Kavurma ve Demleme Ritüeli"
+                class="w-full h-[460px] sm:h-[540px] object-cover brightness-90"
+              />
+            </div>
+            <div class="hidden sm:block absolute -bottom-8 -right-8 w-56 bg-[#171412] border border-[#B69A68]/30 p-6">
+              <p class="font-serif italic text-3xl text-[#B69A68] mb-1">92.5+</p>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5]/80">
+                SCA Nitelikli Mikro-Lot Seçkisi
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Copy -->
+        <div class="lg:col-span-6 lg:pl-6 reveal-on-scroll">
+          <p class="text-xs uppercase tracking-[0.3em] text-[#B69A68] mb-4">Hikayemiz &amp; Felsefemiz</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.1] text-[#F5EFE6] mb-8">
+            Karanlıkta Demlenen <span class="italic text-[#B69A68]">Sessiz</span> Bir Zarafet
+          </h2>
+          <div class="w-16 h-[1px] bg-[#D73522] mb-8"></div>
+          <p class="text-[#E8D9C5]/85 text-base leading-relaxed mb-6 font-light">
+            NISH, sabahın ilk ışıklarında taze kavrulmuş espresso kokusuyla başlayan, gün batımında ise kısık ışıklar altında özenle kurgulanmış tabaklara ve sohbetlere dönüşen çift ruhlu bir gastronomi mekanı olarak doğdu.
+          </p>
+          <p class="text-[#A89F94] text-base leading-relaxed mb-10 font-light">
+            Her bir çekirdeği kendi mikro kavurma atölyemizde küçük partiler halinde işliyor; mutfağımızda ise mevsimsel yerel ürünleri ateş, duman ve fermente dokunuşlarla yeniden yorumluyoruz.
+          </p>
+
+          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-[#B69A68]/20">
+            <div>
+              <p class="font-serif text-3xl text-[#F5EFE6]">14</p>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#A89F94] mt-1">Tek Köken Lot</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl text-[#F5EFE6]">08:00</p>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#A89F94] mt-1">İlk Demleme</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl text-[#F5EFE6]">01:00</p>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#A89F94] mt-1">Gece Servisi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SEASONAL MENU / MENÜ -->
+  <section id="menu" class="py-28 lg:py-36 bg-[#171412] border-t border-[#B69A68]/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+        <p class="text-xs uppercase tracking-[0.3em] text-[#B69A68] mb-3">Mevsimsel Seçki</p>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5EFE6] mb-5">
+          İmza <span class="italic text-[#D73522]">Menümüz</span>
+        </h2>
+        <p class="text-sm sm:text-base text-[#A89F94] font-light">
+          Kavurma barımızdan çıkan nadir demlemeler ve mutfağımızın gün boyu süren rafine lezzetleri.
+        </p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="menu-tabs" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-14 reveal-on-scroll">
+        <button data-category="Kahve" class="menu-tab active px-6 py-3 text-xs uppercase tracking-[0.2em] border border-[#B69A68] bg-[#B69A68] text-[#0B0A09] font-medium transition-all duration-300">
+          Kahve
+        </button>
+        <button data-category="İmza İçecekler" class="menu-tab px-6 py-3 text-xs uppercase tracking-[0.2em] border border-[#B69A68]/30 text-[#E8D9C5] hover:border-[#B69A68] transition-all duration-300">
+          İmza İçecekler
+        </button>
+        <button data-category="Kahvaltı" class="menu-tab px-6 py-3 text-xs uppercase tracking-[0.2em] border border-[#B69A68]/30 text-[#E8D9C5] hover:border-[#B69A68] transition-all duration-300">
+          Kahvaltı
+        </button>
+        <button data-category="Tatlılar" class="menu-tab px-6 py-3 text-xs uppercase tracking-[0.2em] border border-[#B69A68]/30 text-[#E8D9C5] hover:border-[#B69A68] transition-all duration-300">
+          Tatlılar
+        </button>
+        <button data-category="Ana Yemekler" class="menu-tab px-6 py-3 text-xs uppercase tracking-[0.2em] border border-[#B69A68]/30 text-[#E8D9C5] hover:border-[#B69A68] transition-all duration-300">
+          Ana Yemekler
+        </button>
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Populated dynamically via script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. NISH MOMENTS / NISH ANLARI -->
+  <section id="moments" class="py-28 lg:py-36 bg-[#0B0A09] border-t border-[#B69A68]/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 reveal-on-scroll">
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-[#B69A68] mb-3">Görsel Günlük</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5EFE6]">
+            NISH <span class="italic text-[#B69A68]">Anları</span>
+          </h2>
+        </div>
+        <p class="text-sm text-[#A89F94] max-w-md mt-4 md:mt-0 font-light">
+          Işığın dokusu, demleme buharı ve akşam sofralarının dingin ritmi. Detayları incelemek için karelere tıklayın.
+        </p>
+      </div>
+
+      <!-- Editorial Asymmetric Magazine Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Item 1 -->
+        <div data-lightbox-index="0" class="moment-card md:col-span-7 group relative overflow-hidden border border-[#B69A68]/20 cursor-pointer h-[380px] sm:h-[460px] reveal-on-scroll">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=85" alt="Sabah İlk Demleme" class="w-full h-full object-cover img-zoom brightness-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0A09]/90 via-[#0B0A09]/20 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.28em] text-[#B69A68]">01 &bull; Kavurma Barı</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-[#F5EFE6] mt-1">Kadife Dokulu Sabah Espressosu</h3>
+            </div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#E8D9C5]/80 border-b border-[#B69A68] pb-0.5">İncele</span>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div data-lightbox-index="1" class="moment-card md:col-span-5 group relative overflow-hidden border border-[#B69A68]/20 cursor-pointer h-[380px] sm:h-[460px] reveal-on-scroll">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85" alt="Loş Akşam Atmosferi" class="w-full h-full object-cover img-zoom brightness-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0A09]/90 via-[#0B0A09]/20 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.28em] text-[#B69A68]">02 &bull; Ana Salon</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-[#F5EFE6] mt-1">Kehribar Işığında Akşam</h3>
+            </div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#E8D9C5]/80 border-b border-[#B69A68] pb-0.5">İncele</span>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div data-lightbox-index="2" class="moment-card md:col-span-4 group relative overflow-hidden border border-[#B69A68]/20 cursor-pointer h-[340px] sm:h-[390px] reveal-on-scroll">
+          <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=900&q=85" alt="V60 Pour Over" class="w-full h-full object-cover img-zoom brightness-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0A09]/90 via-[#0B0A09]/20 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-[#B69A68]">03 &bull; Hassas Demleme</span>
+            <h3 class="font-serif text-2xl text-[#F5EFE6] mt-1">Tek Köken Pour-Over</h3>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div data-lightbox-index="3" class="moment-card md:col-span-4 group relative overflow-hidden border border-[#B69A68]/20 cursor-pointer h-[340px] sm:h-[390px] reveal-on-scroll">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=85" alt="Artizan Tatlılar" class="w-full h-full object-cover img-zoom brightness-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0A09]/90 via-[#0B0A09]/20 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-[#B69A68]">04 &bull; Pastane</span>
+            <h3 class="font-serif text-2xl text-[#F5EFE6] mt-1">Bitter Çikolata &amp; Kavrulmuş Fındık</h3>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div data-lightbox-index="4" class="moment-card md:col-span-4 group relative overflow-hidden border border-[#B69A68]/20 cursor-pointer h-[340px] sm:h-[390px] reveal-on-scroll">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Akşam Tabakları" class="w-full h-full object-cover img-zoom brightness-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0A09]/90 via-[#0B0A09]/20 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-[#B69A68]">05 &bull; Gastronomi</span>
+            <h3 class="font-serif text-2xl text-[#F5EFE6] mt-1">Odun Ateşinde Dinlendirilmiş Seçki</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. NISH COMMUNITY / NISH ÇEVRESİ -->
+  <section id="community" class="py-28 lg:py-36 bg-[#171412] border-t border-[#B69A68]/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 reveal-on-scroll">
+          <p class="text-xs uppercase tracking-[0.3em] text-[#B69A68] mb-4">Özel Kulüp &amp; Tadım Buluşmaları</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5EFE6] leading-[1.1] mb-6">
+            NISH <span class="italic text-[#D73522]">Çevresi</span>
+          </h2>
+          <p class="text-base text-[#E8D9C5]/85 font-light leading-relaxed max-w-2xl mb-8">
+            Sınırlı sayıda hasat edilen mikro-lot kahve tadımlarına, şefin özel gece sofralarına ve plak eşliğindeki kapalı salon buluşmalarına öncelikli davetiye alın.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-8">
+            <button id="toggle-events-btn" type="button" class="px-7 py-3.5 text-xs uppercase tracking-[0.2em] border border-[#B69A68] text-[#B69A68] hover:bg-[#B69A68] hover:text-[#0B0A09] transition-all duration-300">
+              Kış Takvimini Görüntüle
+            </button>
+          </div>
+
+          <!-- Expandable Events Drawer -->
+          <div id="events-drawer" class="hidden border border-[#B69A68]/25 bg-[#0B0A09] p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#B69A68]/15">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[#D73522]">19 Aralık &bull; 20:30</span>
+                <h4 class="font-serif text-xl text-[#F5EFE6] mt-0.5">Panama Geisha Özel Kavrum Tadımı</h4>
+              </div>
+              <span class="text-xs text-[#A89F94] mt-2 sm:mt-0">12 Kontenjan</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#B69A68]/15">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[#D73522]">27 Aralık &bull; 21:00</span>
+                <h4 class="font-serif text-xl text-[#F5EFE6] mt-0.5">Caz Plakları &amp; Gece Degüstasyon Menüsü</h4>
+              </div>
+              <span class="text-xs text-[#A89F94] mt-2 sm:mt-0">18 Kontenjan</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[#D73522]">09 Ocak &bull; 19:30</span>
+                <h4 class="font-serif text-xl text-[#F5EFE6] mt-0.5">Kahve &amp; Artizan Çikolata Eşleşmesi</h4>
+              </div>
+              <span class="text-xs text-[#A89F94] mt-2 sm:mt-0">15 Kontenjan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Invitation Form -->
+        <div class="lg:col-span-5 reveal-on-scroll">
+          <div class="bg-[#0B0A09] border border-[#B69A68]/25 p-8 sm:p-10">
+            <h3 class="font-serif text-3xl text-[#F5EFE6] mb-2">Davetiye Talep Edin</h3>
+            <p class="text-xs text-[#A89F94] leading-relaxed mb-6">
+              Sezonluk tadım notları ve kapalı davet duyuruları için seçkin listemize katılın.
+            </p>
+            <form id="community-form" novalidate class="space-y-4">
+              <div>
+                <label for="comm-name" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5]/80 mb-2">Adınız Soyadınız</label>
+                <input id="comm-name" type="text" placeholder="Örn. Selin Arslan" class="w-full bg-[#171412] border border-[#B69A68]/30 focus:border-[#B69A68] text-[#F5EFE6] px-4 py-3 text-sm outline-none transition-colors" />
+              </div>
+              <div>
+                <label for="comm-email" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5]/80 mb-2">E-posta Adresiniz</label>
+                <input id="comm-email" type="email" placeholder="ornek@eposta.com" class="w-full bg-[#171412] border border-[#B69A68]/30 focus:border-[#B69A68] text-[#F5EFE6] px-4 py-3 text-sm outline-none transition-colors" />
+              </div>
+              <p id="comm-error" class="hidden text-xs text-[#D73522]"></p>
+              <button type="submit" class="w-full bg-[#D73522] hover:bg-[#b82817] text-[#F5EFE6] text-xs uppercase tracking-[0.22em] font-medium py-4 transition-colors">
+                Çevreye Katıl
+              </button>
+            </form>
+            <div id="comm-success" class="hidden mt-5 p-4 border border-[#B69A68]/40 bg-[#171412] text-xs text-[#E8D9C5] leading-relaxed">
+              Davet talebiniz NISH Çevresi kayıtlarına alındı. Bir sonraki özel tadım takvimi e-posta adresinize iletilecektir.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. RESERVATION SECTION — MASANIZ SİZİ BEKLİYOR -->
+  <section id="reservation" class="py-28 lg:py-36 bg-[#0B0A09] border-t border-[#B69A68]/15">
+    <div class="max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="bg-[#38251F] border border-[#B69A68]/30 p-8 sm:p-12 lg:p-16 shadow-2xl reveal-on-scroll">
+        <!-- Heading -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-[0.32em] text-[#B69A68] mb-3">Rezervasyon</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F5EFE6] mb-4">
+            Masanız Sizi <span class="italic text-[#E8D9C5]">Bekliyor</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#E8D9C5]/85 font-light">
+            Sabah kahvesi ritüelleri veya loş akşam yemeği deneyimi için yerinizi önceden ayırtın.
+          </p>
+        </div>
+
+        <!-- Reservation Form -->
+        <form id="reservation-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Full Name -->
+          <div>
+            <label for="res-name" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5] mb-2">Ad Soyad *</label>
+            <input id="res-name" type="text" placeholder="Adınız ve soyadınız" class="w-full bg-[#E8D9C5] text-[#0B0A09] placeholder-[#38251F]/55 px-4 py-3.5 text-sm font-medium border border-transparent focus:border-[#D73522] outline-none" />
+            <p id="err-name" class="hidden text-xs text-[#ffb4ab] mt-1.5"></p>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="res-email" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5] mb-2">E-posta Adresi *</label>
+            <input id="res-email" type="email" placeholder="ornek@eposta.com" class="w-full bg-[#E8D9C5] text-[#0B0A09] placeholder-[#38251F]/55 px-4 py-3.5 text-sm font-medium border border-transparent focus:border-[#D73522] outline-none" />
+            <p id="err-email" class="hidden text-xs text-[#ffb4ab] mt-1.5"></p>
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <label for="res-phone" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5] mb-2">Telefon Numarası *</label>
+            <input id="res-phone" type="tel" placeholder="+90 5XX XXX XX XX" class="w-full bg-[#E8D9C5] text-[#0B0A09] placeholder-[#38251F]/55 px-4 py-3.5 text-sm font-medium border border-transparent focus:border-[#D73522] outline-none" />
+            <p id="err-phone" class="hidden text-xs text-[#ffb4ab] mt-1.5"></p>
+          </div>
+
+          <!-- Guests -->
+          <div>
+            <label for="res-guests" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5] mb-2">Misafir Sayısı *</label>
+            <select id="res-guests" class="w-full bg-[#E8D9C5] text-[#0B0A09] px-4 py-3.5 text-sm font-medium border border-transparent focus:border-[#D73522] outline-none">
+              <option value="">Misafir sayısı seçin</option>
+              <option value="1 Kişi">1 Kişi</option>
+              <option value="2 Kişi">2 Kişi</option>
+              <option value="3 Kişi">3 Kişi</option>
+              <option value="4 Kişi">4 Kişi</option>
+              <option value="5 Kişi">5 Kişi</option>
+              <option value="6+ Kişi (Özel Masa)">6+ Kişi (Özel Masa)</option>
+            </select>
+            <p id="err-guests" class="hidden text-xs text-[#ffb4ab] mt-1.5"></p>
+          </div>
+
+          <!-- Date -->
+          <div>
+            <label for="res-date" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5] mb-2">Tarih *</label>
+            <input id="res-date" type="date" class="w-full bg-[#E8D9C5] text-[#0B0A09] px-4 py-3.5 text-sm font-medium border border-transparent focus:border-[#D73522] outline-none" />
+            <p id="err-date" class="hidden text-xs text-[#ffb4ab] mt-1.5"></p>
+          </div>
+
+          <!-- Time -->
+          <div>
+            <label for="res-time" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5] mb-2">Saat *</label>
+            <select id="res-time" class="w-full bg-[#E8D9C5] text-[#0B0A09] px-4 py-3.5 text-sm font-medium border border-transparent focus:border-[#D73522] outline-none">
+              <option value="">Saat aralığı seçin</option>
+              <option value="09:30 — Sabah Kahvesi">09:30 — Sabah Kahvesi</option>
+              <option value="12:30 — Öğle Servisi">12:30 — Öğle Servisi</option>
+              <option value="15:30 — Öğleden Sonra Tadımı">15:30 — Öğleden Sonra Tadımı</option>
+              <option value="19:00 — Akşam Yemeği">19:00 — Akşam Yemeği</option>
+              <option value="21:30 — Gece Salonu">21:30 — Gece Salonu</option>
+            </select>
+            <p id="err-time" class="hidden text-xs text-[#ffb4ab] mt-1.5"></p>
+          </div>
+
+          <!-- Special Requests -->
+          <div class="md:col-span-2">
+            <label for="res-notes" class="block text-[11px] uppercase tracking-[0.2em] text-[#E8D9C5] mb-2">Özel İstekler (İsteğe Bağlı)</label>
+            <textarea id="res-notes" rows="3" placeholder="Pencere kenarı masa tercihi, alerjen bilgisi veya özel kutlama notunuz..." class="w-full bg-[#E8D9C5] text-[#0B0A09] placeholder-[#38251F]/55 px-4 py-3.5 text-sm font-medium border border-transparent focus:border-[#D73522] outline-none"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="md:col-span-2 pt-2">
+            <button type="submit" class="w-full bg-[#D73522] hover:bg-[#b82817] text-[#F5EFE6] text-xs uppercase tracking-[0.25em] font-medium py-4 transition-all duration-300 shadow-lg">
+              Rezervasyonu Onayla
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Feedback -->
+        <div id="reservation-confirmation" class="hidden mt-8 bg-[#0B0A09]/90 border border-[#B69A68]/40 p-8 text-center">
+          <p class="text-xs uppercase tracking-[0.3em] text-[#B69A68] mb-2">Rezervasyon Talebi Oluşturuldu</p>
+          <h3 class="font-serif text-3xl text-[#F5EFE6] mb-3">Sizi Ağırlamayı Sabırsızlıkla Bekliyoruz</h3>
+          <p id="confirmation-summary" class="text-sm text-[#E8D9C5]/90 max-w-xl mx-auto leading-relaxed mb-4"></p>
+          <p class="text-xs text-[#A89F94] mb-6">
+            Referans Kodunuz: <span id="confirmation-code" class="text-[#B69A68] font-mono"></span> &bull; Not: Gerçek zamanlı masa kesinleşmesi için arka uç (backend) rezervasyon sistemi entegrasyonu gereklidir.
+          </p>
+          <button id="new-reservation-btn" type="button" class="px-6 py-3 border border-[#B69A68]/50 text-xs uppercase tracking-[0.2em] text-[#E8D9C5] hover:bg-[#B69A68] hover:text-[#0B0A09] transition-colors">
+            Yeni Rezervasyon Oluştur
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER / İLETİŞİM -->
+  <footer id="contact" class="bg-[#0B0A09] border-t border-[#B69A68]/20 pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-[#B69A68]/15">
+        <!-- Brand -->
+        <div>
+          <a href="#home" class="font-serif text-3xl tracking-[0.28em] text-[#F5EFE6]">NISH</a>
+          <p class="text-sm text-[#A89F94] font-light leading-relaxed mt-4">
+            Kahveden fazlasını arayanlar için tasarlanmış çağdaş kavurma barı ve akşam gastronomisi.
+          </p>
+        </div>
+
+        <!-- Address -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.25em] text-[#B69A68] mb-4">Adres &amp; İletişim</h4>
+          <p class="text-sm text-[#E8D9C5]/85 font-light leading-relaxed">
+            Teşvikiye Mah. Vali Konağı Cad.<br />
+            No: 42, Nişantaşı / İstanbul
+          </p>
+          <p class="text-sm text-[#A89F94] mt-3">+90 (212) 555 01 94</p>
+          <p class="text-sm text-[#A89F94]">rezervasyon@nishcoffee.com</p>
+        </div>
+
+        <!-- Hours -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.25em] text-[#B69A68] mb-4">Ziyaret Saatleri</h4>
+          <ul class="space-y-2 text-sm text-[#E8D9C5]/85 font-light">
+            <li class="flex justify-between"><span>Pazartesi – Perşembe</span><span class="text-[#A89F94]">08:00 – 00:00</span></li>
+            <li class="flex justify-between"><span>Cuma – Cumartesi</span><span class="text-[#A89F94]">08:00 – 01:30</span></li>
+            <li class="flex justify-between"><span>Pazar</span><span class="text-[#A89F94]">09:00 – 23:30</span></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links & Replay Intro -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.25em] text-[#B69A68] mb-4">Keşfet</h4>
+          <ul class="space-y-2.5 text-sm text-[#E8D9C5]/85 font-light mb-6">
+            <li><a href="#menu" class="hover:text-[#B69A68] transition-colors">Mevsimsel Menü</a></li>
+            <li><a href="#story" class="hover:text-[#B69A68] transition-colors">Hikayemiz</a></li>
+            <li><a href="#moments" class="hover:text-[#B69A68] transition-colors">NISH Anları</a></li>
+            <li><a href="#reservation" class="hover:text-[#B69A68] transition-colors">Masa Rezervasyonu</a></li>
+          </ul>
+          <button id="replay-intro-btn" type="button" class="text-[11px] uppercase tracking-[0.22em] text-[#B69A68] hover:text-[#F5EFE6] border-b border-[#B69A68]/50 pb-1 transition-colors">
+            Girişi Tekrar Oynat
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#A89F94] gap-4">
+        <p>&copy; 2026 NISH Coffee &amp; Dining. Tüm hakları saklıdır.</p>
+        <p class="uppercase tracking-[0.2em] text-[10px]">Kahveden Fazlası</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR MOMENTS -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B0A09]/95 p-6">
+    <div class="max-w-4xl w-full bg-[#171412] border border-[#B69A68]/30 overflow-hidden relative">
+      <button id="lightbox-close" aria-label="Kapat" class="absolute top-4 right-4 z-10 bg-[#0B0A09]/80 text-[#F5EFE6] hover:text-[#D73522] px-3.5 py-2 text-xs uppercase tracking-[0.2em] border border-[#B69A68]/30">
+        Kapat &times;
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[65vh] object-cover" />
+      <div class="p-6 sm:p-8">
+        <span id="lightbox-tag" class="text-[11px] uppercase tracking-[0.28em] text-[#B69A68]"></span>
+        <h3 id="lightbox-title" class="font-serif text-3xl text-[#F5EFE6] mt-1 mb-2"></h3>
+        <p id="lightbox-desc" class="text-sm text-[#E8D9C5]/80 font-light leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
